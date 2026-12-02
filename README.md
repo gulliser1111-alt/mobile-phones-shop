@@ -15,8 +15,9 @@
 
 ## Технологический стек
 
-- C# / .NET 10, консольное приложение
+- C# / .NET 10: веб-приложение ASP.NET Core MVC + консольная версия
 - SQLite через `Microsoft.Data.Sqlite`, БД — файл `mobilephones.db`
+- Cookie-авторизация с разграничением прав по ролям (продавец/менеджер)
 - xUnit — модульные тесты
 
 ## Структура проекта
@@ -24,7 +25,7 @@
 ```
 ├── MobilePhones.slnx
 ├── src/MobilePhones.App/
-│   ├── Program.cs            — точка входа (CLI / demo)
+│   ├── Program.cs            — точка входа консольной версии (CLI / demo)
 │   ├── Demo.cs               — приемочный сценарий (демонстрация)
 │   ├── Data/
 │   │   ├── Database.cs       — схема БД и тестовые данные (seed)
@@ -39,17 +40,31 @@
 │   │   ├── SupplyService.cs  — оформление поставок
 │   │   └── ReportService.cs  — отчет по продажам, экспорт в CSV
 │   └── Cli/ConsoleApp.cs     — консольный интерфейс
+├── src/MobilePhones.Web/     — веб-версия (ASP.NET Core MVC)
+│   ├── Controllers/          — Account, Catalog, Sales, Supplies,
+│   │                           Models, Manufacturers, Suppliers, Reports
+│   ├── Attributes/           — AuthorizeRoleAttribute (разграничение прав)
+│   ├── Views/                — Razor-представления (Bootstrap)
+│   ├── wwwroot/              — статические файлы
+│   └── Program.cs            — cookie-авторизация, DI, инициализация БД
 ├── tests/MobilePhones.Tests/ — модульные тесты (xUnit)
 └── docs/                     — материалы этапов 1–3
 ```
 
-## Запуск приложения
+## Запуск веб-приложения
+
+```bash
+dotnet run --project src/MobilePhones.Web
+```
+
+Открыть в браузере адрес из консоли (по умолчанию http://localhost:5252).
+При первом запуске создается файл `mobilephones.db` с тестовыми данными.
+
+## Запуск консольной версии
 
 ```bash
 dotnet run --project src/MobilePhones.App
 ```
-
-При первом запуске создается файл `mobilephones.db` с тестовыми данными.
 
 ### Тестовые учетные записи
 

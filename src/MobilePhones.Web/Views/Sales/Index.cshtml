@@ -1,0 +1,55 @@
+@model List<MobilePhones.App.Services.SaleListRow>
+@{
+    ViewData["Title"] = "Продажи";
+    var isSeller = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value == "seller";
+}
+<h2 class="mb-3">Журнал продаж</h2>
+@if (isSeller)
+{
+    <a asp-action="Create" class="btn btn-success mb-3">Оформить продажу</a>
+}
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Продаж нет.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr><th>№</th><th>Дата</th><th>Продавец</th><th>Сумма, руб.</th>
+                <th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>@s.CreatedAt</td>
+                    <td>@s.SellerName</td>
+                    <td>@s.Total.ToString("N2")</td>
+                    <td>
+                        @if (s.Status == "completed")
+                        {
+                            <span class="badge bg-success">оформлена</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">отменена</span>
+                        }
+                    </td>
+                    <td>
+                        @if (s.Status == "completed")
+                        {
+                            <form asp-action="Cancel" asp-route-id="@s.Id" method="post"
+                                  onsubmit="return confirm('Подтвердите отмену продажи №@s.Id');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    Отменить</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

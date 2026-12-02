@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Оформить поставку";
+    var suppliers = (List<MobilePhones.App.Services.SupplierRow>)ViewBag.Suppliers;
+    var models = (List<MobilePhones.App.Services.ModelRow>)ViewBag.Models;
+}
+<h2 class="mb-3">Оформить поставку</h2>
+<form method="post" style="max-width: 900px;">
+    @Html.AntiForgeryToken()
+    <div class="mb-3" style="max-width: 400px;">
+        <label class="form-label">Поставщик</label>
+        <select name="supplierId" class="form-select" required>
+            @foreach (var s in suppliers)
+            {
+                <option value="@s.Id">@s.Name</option>
+            }
+        </select>
+    </div>
+    <h5>Позиции поставки</h5>
+    <table class="table" id="items">
+        <thead>
+            <tr><th>Модель</th><th>Количество, шт.</th><th>Цена закупки, руб.</th><th></th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <select name="modelId" class="form-select" required>
+                        @foreach (var m in models)
+                        {
+                            <option value="@m.Id">@m.Manufacturer @m.Name</option>
+                        }
+                    </select>
+                </td>
+                <td><input name="quantity" type="number" min="1" value="1"
+                           class="form-control" required /></td>
+                <td><input name="purchasePrice" type="number" min="0" step="0.01"
+                           class="form-control" required /></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+    <button type="button" class="btn btn-outline-secondary mb-3" onclick="addRow()">
+        + Добавить позицию</button>
+    <div>
+        <button type="submit" class="btn btn-success">Подтвердить поставку</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        function addRow() {
+            const tbody = document.querySelector('#items tbody');
+            const row = tbody.rows[0].cloneNode(true);
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'btn btn-sm btn-outline-danger';
+            remove.textContent = 'Удалить';
+            remove.onclick = () => row.remove();
+            row.cells[3].replaceChildren(remove);
+            tbody.appendChild(row);
+        }
+    </script>
+}

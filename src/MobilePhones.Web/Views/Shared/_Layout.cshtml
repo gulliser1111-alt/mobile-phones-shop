@@ -1,0 +1,72 @@
+@{
+    var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — ИС «Мобильные телефоны»</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    ИС «Мобильные телефоны»</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    @if (isAuthenticated)
+                    {
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item"><a class="nav-link" asp-controller="Catalog" asp-action="Index">Модельный ряд</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Sales" asp-action="Index">Продажи</a></li>
+                            @if (role == "manager")
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-controller="Supplies" asp-action="Index">Поставки</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Справочники</a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="Models" asp-action="Index">Модели</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Manufacturers" asp-action="Index">Производители</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Suppliers" asp-action="Index">Поставщики</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="Reports" asp-action="Index">Отчеты</a></li>
+                            }
+                        </ul>
+                        <form class="d-flex align-items-center gap-2" asp-controller="Account"
+                              asp-action="Logout" method="post">
+                            <span class="text-light">
+                                @User.Identity!.Name
+                                (@(role == "seller" ? "продавец" : "менеджер"))</span>
+                            <button type="submit" class="btn btn-outline-light btn-sm">Выйти</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        @if (TempData["Success"] is string success)
+        {
+            <div class="alert alert-success">@success</div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger">@error</div>
+        }
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

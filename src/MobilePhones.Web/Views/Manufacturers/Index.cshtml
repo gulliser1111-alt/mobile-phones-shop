@@ -1,0 +1,61 @@
+@model List<MobilePhones.App.Services.ManufacturerRow>
+@{
+    ViewData["Title"] = "Справочник производителей";
+}
+<h2 class="mb-3">Справочник производителей</h2>
+
+<div class="card mb-3" style="max-width: 700px;">
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="row g-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <div class="col-md-4">
+                <label class="form-label">Название *</label>
+                <input name="name" class="form-control" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Страна</label>
+                <input name="country" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Сайт</label>
+                <input name="website" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-success">Добавить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-striped align-middle" style="max-width: 900px;">
+    <thead>
+        <tr><th>Название</th><th>Страна</th><th>Сайт</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td><input form="edit-@m.Id" name="name" value="@m.Name"
+                           class="form-control form-control-sm" /></td>
+                <td><input form="edit-@m.Id" name="country" value="@m.Country"
+                           class="form-control form-control-sm" /></td>
+                <td><input form="edit-@m.Id" name="website" value="@m.Website"
+                           class="form-control form-control-sm" /></td>
+                <td class="text-nowrap">
+                    <form id="edit-@m.Id" asp-action="Edit" asp-route-id="@m.Id"
+                          method="post">
+                        @Html.AntiForgeryToken()
+                    </form>
+                    <button type="submit" form="edit-@m.Id"
+                            class="btn btn-sm btn-outline-primary">Сохранить</button>
+                    <form asp-action="Delete" asp-route-id="@m.Id" method="post"
+                          class="d-inline"
+                          onsubmit="return confirm('Удалить производителя «@m.Name»?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

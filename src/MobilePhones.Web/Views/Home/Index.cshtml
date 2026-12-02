@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Главная";
+    var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+}
+<h1 class="mb-4">ИС «Мобильные телефоны»</h1>
+<p class="lead">Добро пожаловать, @User.Identity!.Name!</p>
+<div class="row g-3 mt-2">
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <h5 class="card-title">Модельный ряд</h5>
+            <p class="card-text">Каталог моделей: характеристики, цены, остатки, поиск.</p>
+            <a asp-controller="Catalog" asp-action="Index" class="btn btn-primary">Открыть</a>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <h5 class="card-title">Продажи</h5>
+            <p class="card-text">Оформление и отмена продаж, журнал продаж.</p>
+            <a asp-controller="Sales" asp-action="Index" class="btn btn-primary">Открыть</a>
+        </div></div>
+    </div>
+    @if (role == "manager")
+    {
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Поставки</h5>
+                <p class="card-text">Оформление поставок от поставщиков.</p>
+                <a asp-controller="Supplies" asp-action="Index" class="btn btn-primary">Открыть</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Отчеты</h5>
+                <p class="card-text">Отчет по продажам за период, экспорт в CSV.</p>
+                <a asp-controller="Reports" asp-action="Index" class="btn btn-primary">Открыть</a>
+            </div></div>
+        </div>
+    }
+</div>

@@ -1,0 +1,73 @@
+@model List<MobilePhones.App.Services.ModelRow>
+@{
+    ViewData["Title"] = "Модельный ряд";
+}
+<h2 class="mb-3">Модельный ряд</h2>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-2">
+                <label class="form-label">Название</label>
+                <input name="name" value="@ViewBag.Name" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Производитель</label>
+                <input name="manufacturer" value="@ViewBag.Manufacturer" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Цена от</label>
+                <input name="minPrice" value="@ViewBag.MinPrice" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Цена до</label>
+                <input name="maxPrice" value="@ViewBag.MaxPrice" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">ОС</label>
+                <input name="os" value="@ViewBag.Os" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary">Найти</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Сбросить</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">
+        Модели не найдены. Измените условия поиска или сбросьте фильтр.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Модель</th><th>Производитель</th><th>Цена, руб.</th>
+                <th>Остаток, шт.</th><th>Статус</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td>@m.Name</td>
+                    <td>@m.Manufacturer</td>
+                    <td>@m.Price.ToString("N0")</td>
+                    <td>@m.Stock</td>
+                    <td>
+                        <span class="badge @(m.Status == MobilePhones.App.Domain.ModelStatus.Active
+                            ? "bg-success" : m.Status == MobilePhones.App.Domain.ModelStatus.Created
+                            ? "bg-secondary" : "bg-warning text-dark")">
+                            @m.StatusName</span>
+                    </td>
+                    <td><a asp-action="Details" asp-route-id="@m.Id"
+                           class="btn btn-sm btn-outline-primary">Карточка</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

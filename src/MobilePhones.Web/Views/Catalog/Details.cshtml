@@ -1,0 +1,20 @@
+@model MobilePhones.App.Services.ModelRow
+@{
+    ViewData["Title"] = "Карточка модели";
+}
+<h2>@Model.Manufacturer @Model.Name</h2>
+<div class="card" style="max-width: 500px;">
+    <div class="card-body">
+        <table class="table table-borderless mb-0">
+            <tr><th>Год выпуска</th><td>@Model.ReleaseYear</td></tr>
+            <tr><th>ОС</th><td>@Model.Os</td></tr>
+            <tr><th>Диагональ экрана</th><td>@Model.ScreenDiagonal"</td></tr>
+            <tr><th>ОЗУ / память</th><td>@Model.RamGb / @Model.StorageGb ГБ</td></tr>
+            <tr><th>АКБ</th><td>@Model.BatteryMah мАч</td></tr>
+            <tr><th>Цена</th><td>@Model.Price.ToString("N0") руб.</td></tr>
+            <tr><th>Остаток</th><td>@Model.Stock шт.</td></tr>
+            <tr><th>Статус</th><td>@Model.StatusName</td></tr>
+        </table>
+    </div>
+</div>
+<a asp-action="Index" class="btn btn-outline-secondary mt-3">Назад к списку</a>

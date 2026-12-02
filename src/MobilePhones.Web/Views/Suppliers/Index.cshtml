@@ -1,0 +1,55 @@
+@model List<MobilePhones.App.Services.SupplierRow>
+@{
+    ViewData["Title"] = "Справочник поставщиков";
+}
+<h2 class="mb-3">Справочник поставщиков</h2>
+
+<div class="card mb-3" style="max-width: 700px;">
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="row g-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <div class="col-md-4">
+                <label class="form-label">Название *</label>
+                <input name="name" class="form-control" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Телефон</label>
+                <input name="phone" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Email</label>
+                <input name="email" type="email" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-success">Добавить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-striped" style="max-width: 900px;">
+    <thead>
+        <tr><th>Название</th><th>Телефон</th><th>Email</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td><input form="edit-@s.Id" name="name" value="@s.Name"
+                           class="form-control form-control-sm" /></td>
+                <td><input form="edit-@s.Id" name="phone" value="@s.Phone"
+                           class="form-control form-control-sm" /></td>
+                <td><input form="edit-@s.Id" name="email" value="@s.Email"
+                           class="form-control form-control-sm" /></td>
+                <td>
+                    <form id="edit-@s.Id" asp-action="Edit" asp-route-id="@s.Id"
+                          method="post">
+                        @Html.AntiForgeryToken()
+                    </form>
+                    <button type="submit" form="edit-@s.Id"
+                            class="btn btn-sm btn-outline-primary">Сохранить</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

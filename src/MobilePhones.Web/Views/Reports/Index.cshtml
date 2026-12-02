@@ -1,0 +1,60 @@
+@model MobilePhones.App.Services.SalesReportData?
+@{
+    ViewData["Title"] = "Отчет по продажам";
+}
+<h2 class="mb-3">Отчет по продажам за период</h2>
+
+<form method="get" class="row g-2 align-items-end mb-4" style="max-width: 600px;">
+    <div class="col-md-4">
+        <label class="form-label">Период с</label>
+        <input name="dateFrom" type="date" value="@Model?.DateFrom"
+               class="form-control" required />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">по</label>
+        <input name="dateTo" type="date" value="@Model?.DateTo"
+               class="form-control" required />
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary">Сформировать</button>
+    </div>
+</form>
+
+@if (Model is not null)
+{
+    <h5>Отчет по продажам за период @Model.DateFrom — @Model.DateTo</h5>
+    @if (Model.Rows.Count == 0)
+    {
+        <div class="alert alert-info">За период продаж не найдено.</div>
+    }
+    else
+    {
+        <table class="table table-striped" style="max-width: 700px;">
+            <thead>
+                <tr><th>Модель</th><th>Производитель</th><th>Количество, шт.</th>
+                    <th>Сумма, руб.</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Rows)
+                {
+                    <tr>
+                        <td>@r.ModelName</td>
+                        <td>@r.Manufacturer</td>
+                        <td>@r.Quantity</td>
+                        <td>@r.Amount.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold">
+                    <td>ИТОГО</td><td></td>
+                    <td>@Model.TotalQuantity</td>
+                    <td>@Model.TotalAmount.ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+        <a asp-action="Export" asp-route-dateFrom="@Model.DateFrom"
+           asp-route-dateTo="@Model.DateTo" class="btn btn-outline-primary">
+            Экспорт в CSV</a>
+    }
+}

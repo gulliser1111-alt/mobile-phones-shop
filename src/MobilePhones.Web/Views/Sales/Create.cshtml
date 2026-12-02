@@ -1,0 +1,36 @@
+@model List<MobilePhones.App.Services.ModelRow>
+@{
+    ViewData["Title"] = "Оформить продажу";
+}
+<h2 class="mb-3">Оформить продажу</h2>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Нет моделей, доступных для продажи.</div>
+}
+else
+{
+    <form method="post" class="row g-3" style="max-width: 700px;">
+        @Html.AntiForgeryToken()
+        <div class="col-md-6">
+            <label class="form-label">Модель</label>
+            <select name="modelId" class="form-select" required>
+                @foreach (var m in Model)
+                {
+                    <option value="@m.Id">
+                        @m.Manufacturer @m.Name — @m.Price.ToString("N0") руб.
+                        (остаток: @m.Stock шт.)
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Количество, шт.</label>
+            <input name="quantity" type="number" min="1" value="1"
+                   class="form-control" required />
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-success">Продать</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+        </div>
+    </form>
+}
