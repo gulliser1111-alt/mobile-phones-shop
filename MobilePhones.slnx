@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/MobilePhones.App/MobilePhones.App.csproj" />
+    <Project Path="src/MobilePhones.Web/MobilePhones.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MobilePhones.Tests/MobilePhones.Tests.csproj" />
